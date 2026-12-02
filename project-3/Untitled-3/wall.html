@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Dream Wall / Dear Los Angeles</title>
+  <link rel="stylesheet" href="wall.css">
+</head>
+<body>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="wall.html">Dream Wall</a>
+    <a href="mood.html">How's Everyone Feeling?</a>
+    <a href="about.html">About</a>
+  </nav>
+
+  <main>
+    <h1>Dear Los Angeles,</h1>
+    <p>What brought you here? Everyone comes with goals and dreams. Who do you hope to become? Leave it on the wall.</p>
+    <p class="small">Notes are anonymous</p>
+
+<form id="note-form">
+<label for="dream">Your dream</label>
+<textarea id="dream" maxlength="300" placeholder="Dear LA, I hope to..." required></textarea>
+
+<button type="submit">Post my dream</button>
+</form>
+
+    <div id="dream-wall">
+<div class="note yellow"><p></p></div>
+<div class="note pink"><p></p></div>
+</div>
+
+<a class="next" href="mood.html">See how everyone is feeling</a>
+</main>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

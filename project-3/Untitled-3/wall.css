@@ -1,0 +1,57 @@
+body {
+    margin: 0;
+    background: #1a1a1a;
+    color: white;
+    font-family: Georgia, serif;
+    line-height: 1.8;
+}
+
+nav {
+    padding: 20px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    margin: 0 10px;
+}
+
+main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px 20px 80px;
+}
+
+.small {
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+label {
+    display: block;
+    margin-top: 9px
+}
+
+textarea,
+select {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 8px 0 16px;
+    padding: 10px;
+    font-family: Georgia, serif;
+    font-size: small;
+}
+
+textarea {
+    height: 100px;
+}
+
+button {
+    background-color: white;
+    border: 1px solid white;
+    padding: 12px 24px;
+    font-family: Georgia, serif;
+    font-size:small;
+    cursor: pointer;
+}

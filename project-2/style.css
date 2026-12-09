@@ -1,6 +1,6 @@
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@400;600;700&display=swap');
 * {
   box-sizing: border-box;
 }
@@ -8,7 +8,7 @@
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: 'DM Sans', sans-serif;
+  font-family:'Montserrat', sans-serif;
   color: #503e67;
   text-align: center;
   background: linear-gradient(
@@ -69,7 +69,6 @@ p {
   margin: 30px auto;
 }
 
-/* NAVIGATION BUTTONS */
 
 .choices {
   display: flex;
@@ -222,4 +221,17 @@ canvas {
   left: 0;
   z-index: 0;
   pointer-events: none;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+}
+
+.homepage h1 {
+  font-weight: 600;
+}
+
+.sidebar a {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
 }

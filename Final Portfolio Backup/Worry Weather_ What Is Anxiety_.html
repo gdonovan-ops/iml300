@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Worry Weather: What Is Anxiety?</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eaf6ff; --card:#ffffff; --ink:#1f2a52; --soft:#4a5680;
+  --sun:#ffc93c; --sky:#6ec1ff; --mint:#8ee3c4; --berry:#b79cff; --coral:#ff8f7a;
+  --line:#c9e3f7;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#141a36; --card:#1f2850; --ink:#f1f4ff; --soft:#b8c1e8; --line:#34407a;
+  }
+}
+:root[data-theme="dark"]{ --bg:#141a36; --card:#1f2850; --ink:#f1f4ff; --soft:#b8c1e8; --line:#34407a; }
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Fredoka","Trebuchet MS",system-ui,sans-serif;font-size:1.15rem;line-height:1.6}
+main{max-width:720px;margin:0 auto;padding:1.5rem 1.25rem 3rem}
+h1{font-size:clamp(2.4rem,9vw,3.8rem);line-height:1.05;margin:.5rem 0 1rem;font-weight:600}
+h2{font-size:1.9rem;margin:0 0 .6rem;font-weight:600}
+p{margin:.5rem 0;max-width:60ch}
+section{background:var(--card);border-radius:28px;padding:1.5rem;margin:1.5rem 0;border:3px solid var(--line)}
+.hero{text-align:left;padding:1rem 0 .5rem}
+.cloud{font-size:4.5rem;display:inline-block;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.lead{font-size:1.3rem;color:var(--soft)}
+.s1{border-color:var(--sun)} .s2{border-color:var(--sky)} .s3{border-color:var(--berry)} .s4{border-color:var(--mint)} .s5{border-color:var(--coral)}
+details{background:var(--bg);border-radius:18px;padding:.8rem 1rem;margin:.6rem 0}
+summary{cursor:pointer;font-weight:500;font-size:1.2rem}
+details p{color:var(--soft)}
+button{font:inherit;font-weight:500;border:0;border-radius:999px;padding:.7rem 1.5rem;background:var(--sun);color:#1f2a52;cursor:pointer}
+button:hover{filter:brightness(1.05)}
+:focus-visible{outline:4px solid var(--berry);outline-offset:3px}
+.breath{display:flex;flex-direction:column;align-items:center;gap:1rem;padding:1rem 0}
+.bubble{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--sky));display:grid;place-items:center;color:#1f2a52;font-weight:600;text-align:center;font-size:1rem;transition:transform 4s ease-in-out}
+.bubble.big{transform:scale(1.9)}
+.bubble-wrap{height:230px;display:grid;place-items:center}
+.ideas{list-style:none;padding:0;margin:.5rem 0}
+.ideas li{background:var(--bg);border-radius:18px;padding:.8rem 1rem;margin:.6rem 0}
+.ideas b{display:block}
+.grown{font-size:1rem;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){.cloud{animation:none}.bubble{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="cloud" aria-hidden="true">⛅</div>
+    <h1>Worry Weather</h1>
+    <p class="lead">Sometimes your insides feel stormy. That’s called anxiety, and it’s more common than you think.</p>
+  </header>
+
+  <section class="s1">
+    <h2>So, what is anxiety?</h2>
+    <p>Anxiety is a big, worried feeling. Your mind thinks something bad might happen, even when you’re safe.</p>
+    <p>Everyone gets it, kids, grown-ups, even teachers. It’s a normal feeling, just like being happy or sleepy.</p>
+  </section>
+
+  <section class="s2">
+    <h2>Your brain has a smoke alarm 🚨</h2>
+    <p>Inside your brain is a tiny alarm that keeps you safe. When it spots danger, it rings loudly so you can act fast.</p>
+    <p>But sometimes it rings when there’s no fire, like when you’re burning toast. That’s anxiety. The alarm is trying to help, it’s just a little too sensitive.</p>
+  </section>
+
+  <section class="s3">
+    <h2>How does it feel?</h2>
+    <p>Tap each one to see.</p>
+    <details><summary>🦋 Butterflies in my tummy</summary><p>Your body gets ready to run or hide, so your tummy can flutter or feel tight.</p></details>
+    <details><summary>💓 My heart is racing</summary><p>Your heart pumps faster to send energy to your muscles. That’s the alarm at work.</p></details>
+    <details><summary>🌀 My thoughts are spinning</summary><p>Lots of “what if” thoughts show up at once, like “what if I mess up?”</p></details>
+    <details><summary>🥶 Shaky, sweaty, or wobbly</summary><p>These are your body’s “get ready” signals. They feel strange, but they aren’t dangerous.</p></details>
+  </section>
+
+  <section class="s4">
+    <h2>Try a calm-down bubble</h2>
+    <p>Breathe in as the bubble grows. Breathe out as it shrinks. Do it a few times.</p>
+    <div class="breath">
+      <div class="bubble-wrap"><div class="bubble" id="bubble" aria-live="polite">Ready?</div></div>
+      <button id="go">Start breathing</button>
+    </div>
+  </section>
+
+  <section class="s5">
+    <h2>Things that help</h2>
+    <ul class="ideas">
+      <li><b>🗣️ Tell someone</b>Talk to a parent, teacher, or friend. Worries get smaller when you share them.</li>
+      <li><b>👀 Look for 5 things</b>Find 5 things you can see, 4 you can touch, 3 you can hear, 2 you can smell, and 1 you can taste.</li>
+      <li><b>🏷️ Name it</b>Say “That’s my alarm ringing.” Naming a feeling makes it less scary.</li>
+      <li><b>🏃 Move your body</b>Stretch, jump, dance, or go for a walk to shake the stormy feeling out.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Remember 💛</h2>
+    <p>Anxiety feels big, but it always changes, like weather. The storm passes, and you’re brave for feeling it.</p>
+    <p class="grown"><b>For grown-ups:</b> This page is a gentle introduction, not a replacement for professional help. If worry is getting in the way of school, sleep, or fun, talk to your child’s doctor or a counselor.</p>
+  </section>
+</main>
+
+<script>
+(function(){
+  var bubble=document.getElementById('bubble'), btn=document.getElementById('go');
+  var timer=null, inhale=true;
+  function step(){
+    if(inhale){bubble.classList.add('big');bubble.textContent='Breathe in…';}
+    else{bubble.classList.remove('big');bubble.textContent='Breathe out…';}
+    inhale=!inhale;
+  }
+  btn.addEventListener('click',function(){
+    if(timer){
+      clearInterval(timer);timer=null;bubble.classList.remove('big');
+      bubble.textContent='Nice job!';btn.textContent='Start breathing';return;
+    }
+    inhale=true;btn.textContent='Stop';step();
+    timer=setInterval(step,4000);
+  });
+})();
+</script>
+</body>
+</html>

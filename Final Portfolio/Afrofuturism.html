@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unreal Estate: A Map of Afrofuturism</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4EBDD; --fg:#1A1446; --muted:#5B5470; --hold:#DDD3C1; --line:rgba(26,20,70,.22);
+    --coral:#C93A24; --saffron:#F2A93B; --teal:#0F6B5C; --violet:#5B3FB0; --bone:#F4EBDD; --ink:#1A1446;
+    box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+    color-scheme:light dark;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ --bg:#14123A; --fg:#F4EBDD; --muted:#B8B2D0; --hold:#262259; --line:rgba(244,235,221,.25); }
+  }
+  :root[data-theme="dark"]{ --bg:#14123A; --fg:#F4EBDD; --muted:#B8B2D0; --hold:#262259; --line:rgba(244,235,221,.25); }
+  html{ background:var(--bg); scroll-padding-top:env(safe-area-inset-top,0px); }
+  *,*::before,*::after{ box-sizing:inherit; }
+  body{ margin:0; background:var(--bg); color:var(--fg); font-family:'Karla',sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; }
+  .strip{ height:14px; background:
+    linear-gradient(135deg,var(--coral) 25%,transparent 25%) -14px 0/28px 14px,
+    linear-gradient(225deg,var(--saffron) 25%,transparent 25%) -14px 0/28px 14px,
+    linear-gradient(315deg,var(--teal) 25%,transparent 25%) 0 0/28px 14px,
+    linear-gradient(45deg,var(--violet) 25%,var(--bg) 25%) 0 0/28px 14px; }
+  .wrap{ max-width:1040px; margin:0 auto; padding:56px 22px 90px; }
+  h1{ font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(40px,8.2vw,86px); line-height:1; letter-spacing:-.02em; margin:0 0 22px; max-width:15ch; }
+  .credit{ font-size:14.5px; color:var(--muted); max-width:52ch; margin:0 0 34px; }
+  .lead{ font-size:18px; max-width:62ch; margin:0 0 70px; }
+  h2{ font-family:'Syne',sans-serif; font-weight:700; font-size:clamp(26px,4vw,36px); margin:0 0 10px; letter-spacing:-.01em; }
+  .how{ color:var(--muted); max-width:56ch; margin:0 0 26px; }
+  .bar{ display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; justify-content:space-between; margin-bottom:18px; }
+  #count{ margin:0; font-weight:600; }
+  .reset{ font:inherit; font-size:14px; background:none; color:var(--fg); border:1px solid var(--line); border-radius:999px; padding:6px 14px; cursor:pointer; }
+  .reset:hover{ border-color:var(--fg); }
+  .map{ display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:10px; }
+  .plot{ position:relative; min-height:230px; padding:16px; text-align:left; font:inherit; color:var(--fg); cursor:pointer;
+    background:repeating-linear-gradient(45deg,transparent 0 9px,var(--line) 9px 10px),var(--hold); border:1px dashed var(--line); border-radius:2px;
+    display:flex; flex-direction:column; justify-content:space-between; }
+  .plot:hover{ border-color:var(--fg); }
+  .plot .no{ font-weight:600; font-size:14px; }
+  .plot .owner{ font-family:'Syne',sans-serif; font-weight:700; font-size:19px; line-height:1.15; }
+  .plot .hint{ font-size:13px; color:var(--muted); margin-top:6px; }
+  .plot.won{ cursor:default; border:0; background:var(--c); color:var(--t); }
+  .plot.won::before{ content:""; position:absolute; inset:0 0 auto 0; height:16px; background:
+    linear-gradient(135deg,var(--t) 25%,transparent 25%) -8px 0/16px 16px,
+    linear-gradient(225deg,var(--t) 25%,transparent 25%) -8px 0/16px 16px; opacity:.28; }
+  .plot.won .name{ font-family:'Syne',sans-serif; font-weight:800; font-size:23px; line-height:1.1; margin-top:14px; }
+  .plot.won .work{ font-weight:600; font-size:13.5px; margin:4px 0 8px; }
+  .plot.won .blurb{ font-size:14px; line-height:1.5; }
+  .c0{ --c:var(--coral); --t:var(--bone); } .c1{ --c:var(--saffron); --t:var(--ink); }
+  .c2{ --c:var(--teal); --t:var(--bone); } .c3{ --c:var(--violet); --t:var(--bone); }
+  #done{ margin:22px 0 0; font-weight:600; min-height:1.6em; }
+  .after{ margin-top:80px; max-width:62ch; }
+  .after p{ margin:0 0 16px; }
+  footer{ margin-top:60px; padding-top:18px; border-top:1px solid var(--line); font-size:13px; color:var(--muted); max-width:70ch; }
+  :focus-visible{ outline:3px solid var(--saffron); outline-offset:2px; }
+  @media (prefers-reduced-motion:no-preference){ .plot.won{ animation:claim .4s ease; } }
+  @keyframes claim{ from{ transform:scale(.94); opacity:.4; } to{ transform:scale(1); opacity:1; } }
+</style>
+</head>
+<body>
+<div class="strip"></div>
+<div class="wrap">
+  <h1>Who owns the unreal estate of the future?</h1>
+  <p class="credit">The phrase comes from Mark Dery’s 1994 essay “Black to the Future,” the text that gave Afrofuturism its name.</p>
+  <p class="lead">Afrofuturism is science fiction, music, art, and design that imagines Black futures through the language of technology. It starts from a hard question: if a people’s history was deliberately erased, and so much energy goes into recovering it, is there room left to imagine what comes next? And if the images of tomorrow were drawn up by white futurists and designers, whose tomorrow is it?</p>
+
+  <h2>Eight plots, one answer</h2>
+  <p class="how">Every plot starts out listed under the usual owners. Select one to see who built something there anyway.</p>
+  <div class="bar">
+    <p id="count" aria-live="polite">0 of 8 plots reclaimed</p>
+    <button class="reset" id="reset" type="button">Reset the map</button>
+  </div>
+  <div class="map" id="map"></div>
+  <p id="done" aria-live="polite"></p>
+
+  <div class="after">
+    <h2>What the map shows</h2>
+    <p>None of these makers waited for a complete archive before imagining ahead. Drexciya turned the gap itself into myth. Butler and Delany wrote worlds with Black people already at the center. Sun Ra and Parliament-Funkadelic simply took the spaceship.</p>
+    <p>So can a community whose past was rubbed out imagine its future? The work says yes, and often by using the erasure as material.</p>
+  </div>
+
+  <footer>Source: Mark Dery, “Black to the Future: Interviews with Samuel R. Delany, Greg Tate, and Tricia Rose,” in <em>Flame Wars: The Discourse of Cyberculture</em> (Duke University Press, 1994). Descriptions on this page are written in original words.</footer>
+</div>
+
+<script>
+const owners = ['technocrats','futurologists','streamliners','set designers'];
+const plots = [
+  { name:'Sun Ra', work:'Space Is the Place, 1974', blurb:'Claimed Saturn as home and led the Arkestra through cosmic jazz. His film imagines Black people starting over on another planet.' },
+  { name:'Octavia E. Butler', work:'Parable of the Sower, 1993', blurb:'Put Black women at the center of science fiction, asking how communities survive and remake themselves when the old world fails.' },
+  { name:'Samuel R. Delany', work:'Dhalgren, 1975', blurb:'A pioneering Black science fiction author whose novels treat language, race, and desire as raw material for new worlds.' },
+  { name:'Parliament-Funkadelic', work:'Mothership Connection, 1975', blurb:'George Clinton’s funk collective landed a spaceship on stage and turned the future into a dance floor.' },
+  { name:'Drexciya', work:'Detroit techno, 1990s', blurb:'An electronic duo whose records invent an undersea nation descended from people lost in the Middle Passage: a myth built from erasure.' },
+  { name:'Janelle Monáe', work:'The ArchAndroid, 2010', blurb:'Built an android alter ego, Cindi Mayweather, to tell stories about freedom, love, and who counts as a person.' },
+  { name:'Nnedi Okorafor', work:'Binti, 2015', blurb:'Writes futures rooted in African places and cultures, and coined the term Africanfuturism to name that focus.' },
+  { name:'Black Panther', work:'Directed by Ryan Coogler, 2018', blurb:'Imagined Wakanda, a never-colonized African nation with advanced technology, and carried the idea to a global audience.' }
+];
+const map = document.getElementById('map');
+const count = document.getElementById('count');
+const done = document.getElementById('done');
+let won = new Set();
+
+function render(){
+  map.innerHTML = '';
+  plots.forEach((p,i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    if(won.has(i)){
+      b.className = 'plot won c' + (i % 4);
+      b.innerHTML = '<div><div class="name"></div><div class="work"></div><div class="blurb"></div></div>';
+      b.querySelector('.name').textContent = p.name;
+      b.querySelector('.work').textContent = p.work;
+      b.querySelector('.blurb').textContent = p.blurb;
+      b.setAttribute('aria-label', 'Reclaimed: ' + p.name);
+      b.tabIndex = -1;
+    } else {
+      b.className = 'plot';
+      b.innerHTML = '<span class="no">Plot ' + (i+1) + '</span><span><span class="owner">Held by ' + owners[i % 4] + '</span><div class="hint">Select to reclaim</div></span>';
+      b.addEventListener('click', () => { won.add(i); render(); });
+    }
+    map.appendChild(b);
+  });
+  count.textContent = won.size + ' of ' + plots.length + ' plots reclaimed';
+  done.textContent = won.size === plots.length ? 'Every plot is reclaimed. The real list is far longer than eight.' : '';
+}
+document.getElementById('reset').addEventListener('click', () => { won = new Set(); render(); });
+render();
+</script>
+</body>
+</html>

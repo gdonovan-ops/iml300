@@ -14,7 +14,7 @@ body {
   height: 100%;
     border: dashed;
   filter: grayscale(1) brightness(0.5);
-  pointer-events: none;
+  pointer-events: none;2
 }
 
 .overlay {

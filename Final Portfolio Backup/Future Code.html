@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Who Writes the Code?</title>
+<meta name="claude:search" content="An interactive essay on whether AI will take over programming. A clickable staircase shows how the same task looks in assembly, C, Python, AI prompts, and a possible goal-based future, with three scenarios (power tool, teammate, replacement) and what would have to be true for each. Also known as AI and the future of software jobs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4F6FB; --ink:#0E1233; --muted:#4A5273; --blue:#2B3BE5; --lemon:#FFE45C; --code:#0E1233; --line:rgba(14,18,51,.2);
+    color-scheme:light dark; box-sizing:border-box;
+    padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ --bg:#0B0E2B; --ink:#F4F6FB; --muted:#A9B2D6; --blue:#4A57F0; --code:#060820; --line:rgba(244,246,251,.25); }
+  }
+  :root[data-theme="dark"]{ --bg:#0B0E2B; --ink:#F4F6FB; --muted:#A9B2D6; --blue:#4A57F0; --code:#060820; --line:rgba(244,246,251,.25); }
+  html{ background:var(--bg); scroll-padding-top:env(safe-area-inset-top,0px); }
+  *,*::before,*::after{ box-sizing:inherit; }
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:'Bricolage Grotesque',sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:980px; margin:0 auto; padding:0 22px; }
+  h1{ font-weight:800; font-size:clamp(52px,11vw,124px); line-height:.92; letter-spacing:-.03em; margin:0 0 22px; }
+  h2{ font-weight:800; font-size:clamp(30px,5vw,48px); line-height:1.02; letter-spacing:-.02em; margin:0 0 14px; }
+  .lede{ font-size:clamp(17px,2.3vw,21px); max-width:46ch; margin:0 0 36px; }
+  .hero{ padding:9vh 0 56px; }
+
+  /* staircase */
+  .stairs{ display:flex; align-items:flex-end; gap:6px; margin-bottom:6px; }
+  .step{ flex:1; font:inherit; text-align:left; cursor:pointer; border:2px solid var(--blue); border-bottom-width:0; background:var(--blue); color:#fff; padding:12px 12px 10px; border-radius:8px 8px 0 0; display:flex; flex-direction:column; justify-content:flex-start; }
+  .step:nth-child(1){ height:96px; } .step:nth-child(2){ height:132px; } .step:nth-child(3){ height:168px; } .step:nth-child(4){ height:204px; } .step:nth-child(5){ height:240px; }
+  .step .era{ font-size:13px; font-weight:600; opacity:.85; }
+  .step .nm{ font-size:clamp(17px,3.2vw,26px); font-weight:800; line-height:1.05; letter-spacing:-.01em; }
+  .step.spec{ background:transparent; border-style:dashed; color:var(--blue); }
+  .step[aria-pressed="true"]{ background:var(--lemon); border-color:var(--lemon); color:#0E1233; }
+  .step:hover:not([aria-pressed="true"]){ filter:brightness(1.12); }
+  :root:not([data-theme="light"]) .step.spec{ color:var(--ink); border-color:var(--ink); }
+  .ground{ height:6px; background:var(--ink); border-radius:3px; margin-bottom:26px; }
+
+  .panel{ display:grid; grid-template-columns:1.35fr 1fr; gap:20px; }
+  @media (max-width:760px){ .panel{ grid-template-columns:1fr; } .step{ padding:8px 6px; } .step .era{ font-size:11px; } }
+  .codebox{ background:var(--code); color:#EDEFFA; border-radius:10px; padding:18px 20px; min-height:230px; }
+  .codebox .lab{ font-size:13px; font-weight:600; color:#FFE45C; margin:0 0 8px; }
+  .codebox .lab + pre, .codebox .say{ margin:0 0 16px; }
+  pre{ font-family:'JetBrains Mono',monospace; font-size:13.5px; line-height:1.6; white-space:pre; overflow-x:auto; margin:0; }
+  .say{ font-size:19px; font-weight:600; line-height:1.35; }
+  .ghost{ color:#B9C0E4; font-style:italic; font-size:15px; margin:0; }
+  .cap{ font-size:12px; color:#9AA3CF; margin:10px 0 0; }
+  .facts{ border:1px solid var(--line); border-radius:10px; padding:18px 20px; }
+  .facts h3{ font-size:13px; font-weight:600; color:var(--muted); margin:0 0 3px; }
+  .facts .v{ font-weight:800; font-size:20px; margin:0 0 16px; line-height:1.2; }
+  .meter{ height:10px; background:var(--line); border-radius:5px; overflow:hidden; margin:6px 0 16px; }
+  .meter i{ display:block; height:100%; background:var(--blue); border-radius:5px; }
+  @media (prefers-reduced-motion:no-preference){ .meter i{ transition:width .5s ease; } }
+  .facts p.n{ margin:0; font-size:15px; color:var(--muted); }
+
+  .band{ padding:64px 0; }
+  .lemon{ background:#FFE45C; color:#0E1233; }
+  .blue{ background:#2B3BE5; color:#fff; }
+  .cols{ display:grid; grid-template-columns:1fr 1fr; gap:36px; margin-top:26px; }
+  @media (max-width:700px){ .cols{ grid-template-columns:1fr; gap:24px; } }
+  .cols h3{ font-weight:800; font-size:22px; margin:0 0 10px; }
+  .cols ul{ margin:0; padding:0; list-style:none; }
+  .cols li{ padding:9px 0; border-top:1.5px solid rgba(14,18,51,.3); font-size:17px; }
+  .snap{ font-size:14px; max-width:60ch; opacity:.85; margin:0; }
+
+  .tabs{ display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 24px; }
+  .tab{ font:inherit; font-weight:600; font-size:16px; color:#fff; background:transparent; border:2px solid #fff; border-radius:999px; padding:8px 20px; cursor:pointer; }
+  .tab[aria-pressed="true"]{ background:#fff; color:#2B3BE5; }
+  .fut{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  @media (max-width:760px){ .fut{ grid-template-columns:1fr; gap:16px; } }
+  .fut h3{ font-size:13px; font-weight:600; margin:0 0 4px; opacity:.8; }
+  .fut p{ margin:0; font-size:17px; line-height:1.4; border-top:1.5px solid rgba(255,255,255,.5); padding-top:8px; }
+  .end{ padding:64px 0 90px; max-width:62ch; }
+  .end p{ font-size:19px; margin:0 0 16px; }
+  .small{ font-size:13px; color:var(--muted); max-width:70ch; margin-top:30px; }
+  :focus-visible{ outline:3px solid #FFE45C; outline-offset:2px; box-shadow:0 0 0 5px #0E1233; }
+</style>
+</head>
+<body>
+<header class="wrap hero">
+  <h1>Who writes the code?</h1>
+  <p class="lede">Programming has been handing its details to machines for seventy years. AI is the next handoff. The question is what stays with us.</p>
+
+  <div class="stairs" id="stairs" role="group" aria-label="Eras of programming"></div>
+  <div class="ground"></div>
+
+  <div class="panel" aria-live="polite">
+    <div class="codebox" id="codebox"></div>
+    <div class="facts">
+      <h3>Handled for you by</h3><p class="v" id="handled"></p>
+      <h3>Detail you have to specify</h3><div class="meter"><i id="meter"></i></div>
+      <p class="n" id="note"></p>
+    </div>
+  </div>
+</header>
+
+<section class="band lemon">
+  <div class="wrap">
+    <h2>What AI does well, and what still needs a person</h2>
+    <p class="snap">A snapshot, and it ages fast. Check recent benchmarks and your own experience before trusting any list like this, including this one.</p>
+    <div class="cols">
+      <div><h3>Already strong</h3><ul>
+        <li>Boilerplate and repetitive code</li>
+        <li>Translating between languages and frameworks</li>
+        <li>Writing and updating tests</li>
+        <li>Explaining unfamiliar code</li>
+        <li>First drafts of features from a clear description</li>
+      </ul></div>
+      <div><h3>Still leans on people</h3><ul>
+        <li>Deciding what to build, and for whom</li>
+        <li>Vague or conflicting requirements</li>
+        <li>Hidden context in big, old codebases</li>
+        <li>Security, privacy, and rare edge cases</li>
+        <li>Being accountable when something breaks</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band blue">
+  <div class="wrap">
+    <h2>Three futures, and what each one needs</h2>
+    <p class="snap">These are scenarios, not predictions. Engineers and economists disagree about which one is coming.</p>
+    <div class="tabs" id="tabs" role="group" aria-label="Scenarios"></div>
+    <div class="fut" id="fut" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="wrap end">
+  <h2>So will AI take over coding?</h2>
+  <p>It is already taking over a lot of the typing, and that part will probably keep growing. Whether it also takes over the deciding, the checking, and the blame is the open question.</p>
+  <p>Compilers did not end programming. They moved it up a level, and the world ended up wanting far more software. That pattern might hold again, or this handoff might be different. The history is a reason for curiosity, not a guarantee.</p>
+  <p class="small">This page was written by Claude, an AI model made by Anthropic, so it has an obvious interest in the topic. Treat its view as one voice, not a verdict. Era dates are approximate, and the assembly example is a simplified x86 style.</p>
+</section>
+
+<script>
+const steps = [
+  { era:'1950s', name:'Assembly', cap:'Illustrative, simplified x86-style assembly.',
+    code:'    xor eax, eax           ; total = 0\n    xor ecx, ecx           ; i = 0\nnext:\n    add eax, [list+ecx*4]  ; total += list[i]\n    inc ecx                ; i += 1\n    cmp ecx, n\n    jl  next               ; repeat until i == n',
+    handled:'You, one register at a time', detail:100, note:'Programmers managed memory and processor registers by hand, one instruction at a time.' },
+  { era:'1972', name:'C', code:'int total = 0;\nfor (int i = 0; i < n; i++) {\n    total += list[i];\n}',
+    handled:'A compiler', detail:55, note:'A compiler turns this into machine instructions. Most programmers stopped writing assembly for everyday work.' },
+  { era:'1991', name:'Python', code:'total = sum(numbers)',
+    handled:'The language and its libraries', detail:25, note:'Memory, types, and loops are handled for you. One line says what you mean.' },
+  { era:'2021 on', name:'Prompts', prompt:'Add up the numbers in this list.', code:'total = sum(numbers)',
+    handled:'An AI model', detail:12, note:'A model writes the code from a plain-English request. You still read it, run it, and decide whether it is right.' },
+  { era:'Next?', name:'Goals', spec:true, prompt:'Every Friday, send finance a summary of this week’s orders in last quarter’s format.',
+    ghost:'A scheduled job, a database query, a report template, tests, and an email step. You might never open them.',
+    handled:'AI agents (speculative)', detail:5, note:'Agents would plan, write, test, and run the code, and your job becomes saying clearly what you want and checking that you got it. Pieces of this work in demos. Doing it reliably at scale is the open question.' }
+];
+const futures = [
+  { name:'Power tool', day:'You still design and write most of the software. AI drafts boilerplate, tests, and fixes, and you steer it constantly.',
+    value:'Judgment: knowing which suggestion is wrong, and why.', need:'AI stays error-prone enough that someone has to watch every step.' },
+  { name:'Teammate', day:'You hand whole tasks to AI agents and review what comes back, like a lead working with a fast, tireless junior.',
+    value:'Clear specs, careful review, and real understanding of the product and the customer.', need:'Agents become dependable on long, multi-step work in large, messy codebases. Beginners would also need new ways to learn the craft.' },
+  { name:'Replacement', day:'Most software is generated from goals. Professional programming shrinks to a specialist field, something like chip design today.',
+    value:'Owning outcomes: security, safety, law, and trust.', need:'AI handles vague goals, huge systems, and security reliably, and organizations accept shipping without human review. Today that is a high bar.' }
+];
+
+const stairs = document.getElementById('stairs');
+const box = document.getElementById('codebox');
+function mk(tag, cls, text){ const e = document.createElement(tag); if(cls) e.className = cls; if(text !== undefined) e.textContent = text; return e; }
+
+function showStep(i){
+  const s = steps[i];
+  [...stairs.children].forEach((b,j) => b.setAttribute('aria-pressed', j === i ? 'true' : 'false'));
+  box.innerHTML = '';
+  if(s.prompt){ box.appendChild(mk('p','lab','You say')); box.appendChild(mk('p','say','“' + s.prompt + '”')); }
+  if(s.code){ box.appendChild(mk('p','lab', s.prompt ? 'The AI writes' : 'You write')); box.appendChild(mk('pre','', s.code)); }
+  if(s.ghost){ box.appendChild(mk('p','lab','The agent would write, test, and run')); box.appendChild(mk('p','ghost', s.ghost)); }
+  if(s.cap) box.appendChild(mk('p','cap', s.cap));
+  document.getElementById('handled').textContent = s.handled;
+  document.getElementById('meter').style.width = s.detail + '%';
+  document.getElementById('note').textContent = s.note;
+}
+steps.forEach((s,i) => {
+  const b = mk('button', 'step' + (s.spec ? ' spec' : ''));
+  b.type = 'button';
+  b.appendChild(mk('span','era', s.era));
+  b.appendChild(mk('span','nm', s.name));
+  b.addEventListener('click', () => showStep(i));
+  stairs.appendChild(b);
+});
+
+const tabs = document.getElementById('tabs');
+const fut = document.getElementById('fut');
+function showFuture(i){
+  const f = futures[i];
+  [...tabs.children].forEach((b,j) => b.setAttribute('aria-pressed', j === i ? 'true' : 'false'));
+  fut.innerHTML = '';
+  [['A developer’s day', f.day], ['What becomes valuable', f.value], ['What would have to be true', f.need]].forEach(([h,t]) => {
+    const d = mk('div'); d.appendChild(mk('h3','',h)); d.appendChild(mk('p','',t)); fut.appendChild(d);
+  });
+}
+futures.forEach((f,i) => {
+  const b = mk('button','tab', f.name); b.type = 'button';
+  b.addEventListener('click', () => showFuture(i));
+  tabs.appendChild(b);
+});
+
+showStep(3);
+showFuture(1);
+</script>
+</body>
+</html>

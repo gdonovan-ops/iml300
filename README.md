@@ -2,7 +2,7 @@ Dear Los Angeles
 
 Created by Grace Donovan
 
-Live site: 
+Live site: https://gdonovan-ops.github.io/iml300/project-3/DearLA-IML300-P3/
 
 About:
 It was always my dream to come here. However I was immediately overwhelmed and felt lost. There are times I feel isolated, in a largely populated city but I don't know how to navigate it. I've found my goals and dreams get lost in the world around me.
@@ -16,12 +16,11 @@ I made this because I know the feeling of isolation. I have always been fascinat
 Dear Los Angeles is a space for peoples stories to exist together. I wanted to make a digital place to store hopes and dreams, and get inspiration from others. A place for people to come to ground themselves. A digital wall of hopes and dreams, and a place to connect with strangers through anonymous letters. Thank you for giving me the place to share my personal experience with isolation.
 
 
-How to view it
-
+How to view it:
 Open index.html in a browser, or visit the live site above. Start at the map and click through the story.
 
 Pages:
-index.html the mao, what you see when arriving in LA
+index.html the map, what you see when arriving in LA
 streets.html the closer look at the city 
 ocean.html the quiet I sought when needing to clear my head
 wall.html write your dream and post it
@@ -31,7 +30,7 @@ about.html about the project
 Technologies
 HTML, CSS, JavaScript, and jQuery
 
-Limitations
+Limitations:
 Dreams are individual in each persons own browser so a full version would use a shared database for everyones dreams to be in one collage. 
 
 Credits:

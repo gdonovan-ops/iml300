@@ -1,0 +1,139 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@400;600;700&display=swap');
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body{
+    margin: 0;
+    background-color: lavenderblush;
+        color: #244c36;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 220px;
+    height: 100vh;
+    padding: 30px 20px;
+    background-color: lavenderblush;
+    border-right: 1px solid #244c36;
+}
+
+.sidebar h2 {
+    font-size: 24px;
+    margin-top: 0;
+}
+
+.sidebar p {
+    font-size: 12px;
+}
+
+.sidebar nav {
+    margin-top: 60px;
+}
+
+.sidebar a {
+    display: block;
+    font-size: 16px;
+    color: #244c36;
+    text-decoration: none;
+    margin-bottom: 30px;
+}
+
+.sidebar a:hover {
+    color: darkseagreen;
+    text-decoration: underline;
+}
+
+
+main {
+    margin-left: 220px;
+    padding: 50px;
+}
+
+
+.homepage {
+    min-height: 90vh;
+    padding-top: 40px;
+}
+
+.homepage h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 120px;
+    font-weight: 400;
+    line-height: 1;
+    margin-bottom: 30px;
+}
+
+.homepage h2 {
+    font-size: 25px;
+    font-style: italic;
+}
+
+.small-title {
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+/* Headings */
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: normal;
+}
+
+h1 {
+    font-size: 55px;
+}
+
+h2 {
+    font-size: 28px;
+    margin-top: 45px;
+}
+
+/* Paragraphs */
+
+p {
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 700px;
+}
+
+/* Links */
+
+a {
+    color: #244c36;
+}
+
+a:hover {
+    color: #8b9e7c;
+}
+
+/* Images */
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Embedded Projects */
+
+iframe {
+    max-width: 100%;
+    border: 1px solid #a7b29b;
+    margin: 15px 0;
+}
+
+/* Footer */
+
+footer {
+    margin-top: 80px;
+    padding: 30px 0;
+    border-top: 1px solid #a7b29b;
+}

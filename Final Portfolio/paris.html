@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Paris Scrapbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Caveat:wght@500;600&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #F1E9D8;
+    --paper-2: #E8DEC8;
+    --ink: #2C3A5E;
+    --red: #B23A48;
+    --gold: #B8902E;
+    --fog: #8C8575;
+    --card: #FBF7EE;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper: #221D17; --paper-2: #2B251D; --ink: #EFE6D4; --red: #E07684; --gold: #E0BE6F; --fog: #B3A890; --card: #2E2820;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper: #221D17; --paper-2: #2B251D; --ink: #EFE6D4; --red: #E07684; --gold: #E0BE6F; --fog: #B3A890; --card: #2E2820;
+  }
+  *{ box-sizing: border-box; }
+  html,body{ margin:0; padding:0; height:100%; }
+  body{
+    background: var(--paper);
+    background-image: repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0px, transparent 1px, transparent 26px);
+    color: var(--ink);
+    font-family: 'Work Sans', sans-serif;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap{ max-width: 760px; margin: 0 auto; padding: 56px 22px 100px; }
+
+  /* Hero */
+  .tape{
+    position: absolute; width: 90px; height: 26px;
+    background: repeating-linear-gradient(135deg, rgba(184,144,46,0.5) 0 6px, rgba(184,144,46,0.3) 6px 12px);
+    opacity: 0.75;
+  }
+  .hero{ position: relative; text-align: center; margin-bottom: 70px; }
+  .hero .tape{ top: -14px; left: 50%; transform: translateX(-50%) rotate(-3deg); }
+  h1{
+    font-family: 'Fraunces', serif; font-weight: 600; font-style: italic;
+    font-size: clamp(34px, 7vw, 54px); margin: 18px 0 10px; letter-spacing: -0.01em;
+  }
+  .hero p{ font-size: 15.5px; color: var(--fog); max-width: 46ch; margin: 0 auto; line-height: 1.6; }
+  .stamp{
+    display: inline-block; margin-top: 18px; font-family: 'Caveat', cursive; font-size: 20px;
+    color: var(--red); border: 2px solid var(--red); border-radius: 50%;
+    width: 86px; height: 86px; line-height: 1.15; padding-top: 22px; transform: rotate(-6deg);
+  }
+
+  /* Timeline thread */
+  .timeline{ position: relative; }
+  .timeline::before{
+    content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 0;
+    border-left: 2px dashed var(--fog); opacity: 0.4; transform: translateX(-50%);
+  }
+  @media (max-width: 620px){ .timeline::before{ left: 20px; } }
+
+  .chapter{ position: relative; margin-bottom: 78px; display: flex; }
+  .chapter:nth-child(odd){ justify-content: flex-start; }
+  .chapter:nth-child(even){ justify-content: flex-end; }
+  @media (max-width: 620px){
+    .chapter, .chapter:nth-child(even){ justify-content: flex-start; padding-left: 44px; }
+  }
+
+  .card{
+    width: 92%; max-width: 420px; background: var(--card);
+    padding: 16px 16px 20px; box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+  .chapter:nth-child(4n+1) .card{ transform: rotate(-2deg); }
+  .chapter:nth-child(4n+2) .card{ transform: rotate(1.5deg); }
+  .chapter:nth-child(4n+3) .card{ transform: rotate(2deg); }
+  .chapter:nth-child(4n+4) .card{ transform: rotate(-1.5deg); }
+
+  .pin{
+    position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+    width: 14px; height: 14px; border-radius: 50%; background: var(--red);
+    box-shadow: 0 2px 3px rgba(0,0,0,0.3); z-index: 2;
+  }
+  .card-illus{
+    width: 100%; aspect-ratio: 4/3; background: var(--paper-2);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 12px;
+  }
+  .card-illus svg{ width: 70%; height: 70%; }
+  .era{
+    font-family: 'Caveat', cursive; font-size: 20px; color: var(--red); margin: 0 0 2px;
+  }
+  .card h2{
+    font-family: 'Fraunces', serif; font-weight: 600; font-size: 22px; margin: 0 0 8px; color: var(--ink);
+  }
+  .card p{ font-size: 13.5px; line-height: 1.55; color: var(--ink); opacity: 0.85; margin: 0; }
+
+  footer{
+    text-align: center; margin-top: 40px; color: var(--fog); font-family: 'Caveat', cursive; font-size: 20px;
+  }
+  footer .small{ font-family: 'Work Sans', sans-serif; font-size: 11.5px; margin-top: 10px; opacity: 0.7; }
+
+  @media (prefers-reduced-motion: no-preference){
+    .chapter{ animation: settle 0.5s ease backwards; }
+  }
+  @keyframes settle{ from{ opacity: 0; transform: translateY(14px); } to{ opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="tape"></div>
+    <h1>A Paris Scrapbook</h1>
+    <p>Six pages pulled from a very long story — from a Roman river town to the city on the Seine today.</p>
+    <div class="stamp">Paris<br>France</div>
+  </div>
+
+  <div class="timeline">
+
+    <div class="chapter">
+      <div class="card">
+        <div class="pin"></div>
+        <div class="card-illus">
+          <svg viewBox="0 0 100 70" fill="none" stroke="var(--ink)" stroke-width="2">
+            <ellipse cx="50" cy="55" rx="40" ry="6" stroke-dasharray="3 3"/>
+            <rect x="30" y="20" width="40" height="30" rx="2"/>
+            <circle cx="50" cy="20" r="14"/>
+            <line x1="38" y1="20" x2="62" y2="20"/>
+          </svg>
+        </div>
+        <p class="era">~250 BCE – 5th century</p>
+        <h2>Lutetia on the river</h2>
+        <p>Long before "Paris," a Celtic tribe called the Parisii settled the Île de la Cité. Under Roman rule, Lutetia grew a forum, baths, and an amphitheater — pieces of which, like the Arènes de Lutèce, still sit quietly among the modern streets.</p>
+      </div>
+    </div>
+
+    <div class="chapter">
+      <div class="card">
+        <div class="pin"></div>
+        <div class="card-illus">
+          <svg viewBox="0 0 100 70" fill="none" stroke="var(--ink)" stroke-width="2">
+            <rect x="20" y="15" width="18" height="45"/>
+            <rect x="62" y="15" width="18" height="45"/>
+            <rect x="38" y="30" width="24" height="30"/>
+            <circle cx="50" cy="24" r="8"/>
+            <line x1="50" y1="16" x2="50" y2="4"/>
+          </svg>
+        </div>
+        <p class="era">1163 – 14th century</p>
+        <h2>Notre-Dame rises</h2>
+        <p>Bishop Maurice de Sully laid the first stone of Notre-Dame in 1163; it took roughly two centuries to finish. Around it, a university quarter was taking shape on the Left Bank — the Sorbonne was founded in 1257, and medieval Paris became a city of scholars as much as stone.</p>
+      </div>
+    </div>
+
+    <div class="chapter">
+      <div class="card">
+        <div class="pin"></div>
+        <div class="card-illus">
+          <svg viewBox="0 0 100 70" fill="none" stroke="var(--red)" stroke-width="2">
+            <rect x="25" y="25" width="10" height="35"/>
+            <rect x="42" y="18" width="10" height="42"/>
+            <rect x="59" y="25" width="10" height="35"/>
+            <path d="M20 25 L30 10 L40 25" stroke-linejoin="round"/>
+            <path d="M54 18 L64 5 L74 18" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p class="era">14 July 1789</p>
+        <h2>The fall of the Bastille</h2>
+        <p>Parisians stormed the royal fortress-prison of the Bastille, and the French Revolution began. The building was torn down within the year; today only its outline in the pavement and the Place de la Bastille mark where it stood.</p>
+      </div>
+    </div>
+
+    <div class="chapter">
+      <div class="card">
+        <div class="pin"></div>
+        <div class="card-illus">
+          <svg viewBox="0 0 100 70" fill="none" stroke="var(--ink)" stroke-width="2">
+            <line x1="10" y1="60" x2="90" y2="60"/>
+            <rect x="12" y="30" width="18" height="30"/>
+            <rect x="32" y="26" width="18" height="34"/>
+            <rect x="52" y="30" width="18" height="30"/>
+            <rect x="72" y="28" width="16" height="32"/>
+            <line x1="12" y1="42" x2="30" y2="42"/>
+            <line x1="32" y1="40" x2="50" y2="40"/>
+            <line x1="52" y1="42" x2="70" y2="42"/>
+          </svg>
+        </div>
+        <p class="era">1853 – 1870</p>
+        <h2>Haussmann's boulevards</h2>
+        <p>Napoleon III ordered a near-total rebuild of the city, and Baron Haussmann delivered it: wide boulevards, matching limestone façades, new sewers and parks. The cramped medieval capital became the wide, light-filled Paris most people picture today.</p>
+      </div>
+    </div>
+
+    <div class="chapter">
+      <div class="card">
+        <div class="pin"></div>
+        <div class="card-illus">
+          <svg viewBox="0 0 100 70" fill="none" stroke="var(--gold)" stroke-width="2">
+            <path d="M50 8 L30 60 M50 8 L70 60 M38 40 L62 40 M33 50 L67 50 M44 25 L56 25"/>
+          </svg>
+        </div>
+        <p class="era">1889</p>
+        <h2>A tower for a fair</h2>
+        <p>Gustave Eiffel's company built the tower as the entrance arch for the 1889 World's Fair, marking a century since the Revolution. It was meant to come down after twenty years. It never did — and it became the thing the whole city is recognized by.</p>
+      </div>
+    </div>
+
+    <div class="chapter">
+      <div class="card">
+        <div class="pin"></div>
+        <div class="card-illus">
+          <svg viewBox="0 0 100 70" fill="none" stroke="var(--ink)" stroke-width="2">
+            <path d="M5 55 Q 50 35 95 55" stroke-dasharray="4 3"/>
+            <path d="M20 55 Q35 20 50 55 Q65 25 80 55" fill="none"/>
+            <circle cx="50" cy="15" r="3" fill="var(--ink)"/>
+          </svg>
+        </div>
+        <p class="era">1900 – today</p>
+        <h2>The Paris you'd visit now</h2>
+        <p>The Métro opened in 1900, the city was liberated in 1944, and the Seine's banks are now a UNESCO World Heritage site. Layer by layer, Roman streets, medieval spires, Haussmann façades, and an "unfinished" tower all still sit in the same skyline.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    fin, for now.
+    <div class="small">Illustrations are original line art, not reproductions of historical photographs.</div>
+  </footer>
+
+</div>
+</body>
+</html>

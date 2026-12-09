@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How Far Have We Gone?</title>
+<meta name="claude:search" content="An interactive scroll through the history of human spaceflight, from Sputnik in 1957 to Artemis II and Voyager 1 in 2026. Each mission is a boarding-pass style card, and a fixed meter tracks how far from Earth people and spacecraft have gotten on a log scale. The sky fades from blue to black as you scroll. Also known as a space race timeline.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --g0:#9CCBF2; --g1:#4A6FD0; --g2:#14204F; --g3:#04050C;
+    --hero-ink:#0B1024; --card:#F1F5FB; --card-ink:#0F1630; --muted:#4F5A78; --line:rgba(15,22,48,.28); --accent:#C93F0B;
+    color-scheme:light dark; box-sizing:border-box;
+    padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ --g0:#2A3E78; --g1:#1A2757; --g2:#0C1230; --hero-ink:#EEF3FA; --card:#151D3F; --card-ink:#EEF3FA; --muted:#A9B4D3; --line:rgba(238,243,250,.3); --accent:#FF8A4C; }
+  }
+  :root[data-theme="dark"]{ --g0:#2A3E78; --g1:#1A2757; --g2:#0C1230; --hero-ink:#EEF3FA; --card:#151D3F; --card-ink:#EEF3FA; --muted:#A9B4D3; --line:rgba(238,243,250,.3); --accent:#FF8A4C; }
+  html{ background:var(--g3); scroll-padding-top:env(safe-area-inset-top,0px); }
+  *,*::before,*::after{ box-sizing:inherit; }
+  body{ margin:0; font-family:'Barlow',sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased; background:var(--g3); }
+  .page{ position:relative; overflow:hidden; background-color:var(--g3);
+    background-image:linear-gradient(180deg,var(--g0) 0,var(--g1) 800px,var(--g2) 2000px,var(--g3) 3600px); }
+  .stars{ position:absolute; inset:700px 0 0 0; pointer-events:none; opacity:.6;
+    background-image:radial-gradient(1px 1px at 20px 30px,#fff,transparent),radial-gradient(1.5px 1.5px at 90px 120px,#fff,transparent),radial-gradient(1px 1px at 160px 60px,#fff,transparent),radial-gradient(1px 1px at 230px 170px,#fff,transparent),radial-gradient(1.5px 1.5px at 60px 180px,#fff,transparent);
+    background-size:260px 200px; -webkit-mask-image:linear-gradient(transparent,#000 35%); mask-image:linear-gradient(transparent,#000 35%); }
+  .inner{ position:relative; z-index:1; }
+
+  .hero{ max-width:900px; margin:0 auto; padding:16vh 22px 12vh; color:var(--hero-ink); }
+  h1{ font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:clamp(60px,14vw,148px); line-height:.88; letter-spacing:-.01em; margin:0 0 26px; }
+  .hero p{ font-size:clamp(17px,2.4vw,21px); max-width:42ch; margin:0 0 12px; }
+  .hero .cue{ font-weight:600; }
+
+  .passes{ padding:0 14px 40px; }
+  .pass{ --stub:132px; display:grid; grid-template-columns:var(--stub) 1fr; max-width:760px; margin:0 auto 30px; color:var(--card-ink);
+    background:
+      radial-gradient(circle at var(--stub) 0,transparent 11px,var(--card) 11.5px) top left/100% 51% no-repeat,
+      radial-gradient(circle at var(--stub) 100%,transparent 11px,var(--card) 11.5px) bottom left/100% 51% no-repeat;
+    filter:drop-shadow(0 8px 14px rgba(0,0,0,.35)); }
+  .stub{ padding:22px 14px; border-right:2px dashed var(--line); display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; }
+  .yr{ font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:54px; line-height:1; color:var(--accent); }
+  .dt{ font-size:13.5px; color:var(--muted); margin-top:6px; font-weight:500; }
+  .body{ padding:22px 26px 20px; }
+  h2{ font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:34px; line-height:1.05; margin:0 0 2px; }
+  .tag{ font-weight:600; font-size:15px; color:var(--accent); margin:0 0 10px; }
+  .body p.tx{ margin:0 0 14px; font-size:15.5px; }
+  .stat{ display:flex; flex-wrap:wrap; gap:2px 12px; align-items:baseline; border-top:1px solid var(--line); padding-top:10px; font-size:14px; }
+  .stat span{ color:var(--muted); }
+  .stat b{ font-family:'Barlow Condensed',sans-serif; font-size:22px; letter-spacing:.01em; }
+  @media (max-width:560px){
+    .pass{ --stub:90px; } .yr{ font-size:36px; } .dt{ font-size:12px; } .stub{ padding:16px 8px; }
+    .body{ padding:16px 16px 14px; } h2{ font-size:27px; }
+  }
+
+  .next{ max-width:760px; margin:20px auto 0; padding:0 22px; color:#EEF3FA; }
+  .next h3{ font-family:'Barlow Condensed',sans-serif; font-size:30px; margin:0 0 6px; }
+  .next p{ margin:0 0 14px; max-width:58ch; color:#C9D3EE; }
+  footer{ max-width:760px; margin:30px auto 0; padding:0 22px 190px; font-size:13px; color:#A9B4D3; }
+
+  .gauge{ position:fixed; z-index:20; left:50%; transform:translateX(-50%); bottom:max(10px,env(safe-area-inset-bottom,0px));
+    width:min(920px,calc(100% - 20px)); background:#0B1024; color:#EEF3FA; border:1px solid rgba(238,243,250,.22); border-radius:10px; padding:10px 16px 8px; }
+  .g{ margin-bottom:8px; }
+  .gl{ display:flex; justify-content:space-between; gap:10px; align-items:baseline; font-size:13.5px; margin-bottom:4px; }
+  .gl b{ font-family:'Barlow Condensed',sans-serif; font-size:17px; letter-spacing:.02em; }
+  .gl span{ font-weight:600; text-align:right; }
+  .track{ position:relative; height:9px; background:rgba(238,243,250,.14); border-radius:5px; overflow:hidden; }
+  .fill{ position:absolute; inset:0; transform-origin:left; transform:scaleX(0); border-radius:5px; }
+  .fill.h{ background:#FF8A4C; } .fill.m{ background:#7FD0FF; }
+  .tk{ position:absolute; top:0; bottom:0; width:2px; background:rgba(238,243,250,.7); }
+  .sub{ font-size:12px; color:#A9B4D3; margin-top:3px; }
+  .scale{ position:relative; height:14px; font-size:11px; color:#A9B4D3; }
+  .scale span{ position:absolute; transform:translateX(-50%); white-space:nowrap; }
+  @media (prefers-reduced-motion:no-preference){ .fill{ transition:transform .8s cubic-bezier(.2,.7,.2,1); } }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="stars"></div>
+  <div class="inner">
+    <header class="hero">
+      <h1>How far have we gone?</h1>
+      <p>Sixty-nine years of leaving the ground, measured the only way that matters: how far from home.</p>
+      <p class="cue">Scroll to climb. The meter at the bottom keeps score.</p>
+    </header>
+
+    <main class="passes" id="passes">
+      <article class="pass" data-m="939" data-mn="Sputnik 1">
+        <div class="stub"><span class="yr">1957</span><span class="dt">Oct 4</span></div>
+        <div class="body"><h2>Sputnik 1</h2><p class="tag">The first satellite in orbit</p>
+          <p class="tx">A polished metal sphere about 58 centimeters wide, launched by the Soviet Union, circled Earth every 96 minutes and beeped a radio signal for about three weeks. The Space Age began with a sound.</p>
+          <div class="stat"><span>Highest point</span><b>939 km</b></div></div>
+      </article>
+
+      <article class="pass" data-h="327">
+        <div class="stub"><span class="yr">1961</span><span class="dt">Apr 12</span></div>
+        <div class="body"><h2>Vostok 1</h2><p class="tag">The first human in space</p>
+          <p class="tx">Soviet cosmonaut Yuri Gagarin completed one orbit in 108 minutes aboard a capsule flown mostly by automatic controls. He parachuted down separately from it after ejecting during descent.</p>
+          <div class="stat"><span>Highest point</span><b>327 km</b></div></div>
+      </article>
+
+      <article class="pass" data-h="384400">
+        <div class="stub"><span class="yr">1969</span><span class="dt">Jul 20</span></div>
+        <div class="body"><h2>Apollo 11</h2><p class="tag">The first people on the Moon</p>
+          <p class="tx">Neil Armstrong and Buzz Aldrin spent about two and a half hours walking on the surface while Michael Collins waited in lunar orbit. An estimated 600 million people watched on television.</p>
+          <div class="stat"><span>Distance from Earth</span><b>About 384,000 km</b></div></div>
+      </article>
+
+      <article class="pass" data-h="400171">
+        <div class="stub"><span class="yr">1970</span><span class="dt">Apr 14</span></div>
+        <div class="body"><h2>Apollo 13</h2><p class="tag">The farthest humans for 56 years</p>
+          <p class="tx">After an oxygen tank exploded, the crew swung around the far side of the Moon and used its pull to slingshot home. All three astronauts came back safely.</p>
+          <div class="stat"><span>Distance from Earth</span><b>400,171 km</b></div></div>
+      </article>
+
+      <article class="pass">
+        <div class="stub"><span class="yr">1981</span><span class="dt">Apr 12</span></div>
+        <div class="body"><h2>Space Shuttle Columbia</h2><p class="tag">The first reusable spaceship</p>
+          <p class="tx">John Young and Robert Crippen lifted off exactly 20 years after Gagarin. The shuttle fleet went on to fly 135 missions before retiring in 2011.</p>
+          <div class="stat"><span>Orbit</span><b>A few hundred km up</b></div></div>
+      </article>
+
+      <article class="pass">
+        <div class="stub"><span class="yr">2000</span><span class="dt">Nov 2</span></div>
+        <div class="body"><h2>International Space Station</h2><p class="tag">People living in space</p>
+          <p class="tx">The first long-term crew arrived in November 2000, and someone has lived aboard ever since. The station circles Earth about every 90 minutes.</p>
+          <div class="stat"><span>Orbit</span><b>Roughly 400 km</b></div></div>
+      </article>
+
+      <article class="pass" data-m="18100000000" data-mn="Voyager 1">
+        <div class="stub"><span class="yr">2012</span><span class="dt">Aug 25</span></div>
+        <div class="body"><h2>Voyager 1</h2><p class="tag">The first machine in interstellar space</p>
+          <p class="tx">Launched in 1977 to tour Jupiter and Saturn, Voyager 1 kept going. In August 2012 it crossed the heliopause, the edge of the Sun’s bubble of influence.</p>
+          <div class="stat"><span>Distance from Earth</span><b>About 18 billion km</b></div></div>
+      </article>
+
+      <article class="pass">
+        <div class="stub"><span class="yr">2020</span><span class="dt">May 30</span></div>
+        <div class="body"><h2>Crew Dragon Demo-2</h2><p class="tag">A private company flies astronauts</p>
+          <p class="tx">Doug Hurley and Bob Behnken launched from Florida on SpaceX’s Crew Dragon. It was the first time a private company carried people to orbit, and the first crewed launch from US soil since the shuttle retired.</p>
+          <div class="stat"><span>Destination</span><b>The ISS, roughly 400 km</b></div></div>
+      </article>
+
+      <article class="pass" data-h="406771">
+        <div class="stub"><span class="yr">2026</span><span class="dt">Apr 6</span></div>
+        <div class="body"><h2>Artemis II</h2><p class="tag">Humans go farther than ever</p>
+          <p class="tx">Reid Wiseman, Victor Glover, Christina Koch, and Jeremy Hansen flew around the Moon on a nearly ten-day trip, the first crewed flight of NASA’s Orion capsule. They passed Apollo 13’s record from 1970.</p>
+          <div class="stat"><span>Distance from Earth</span><b>About 406,771 km</b></div></div>
+      </article>
+
+      <article class="pass" data-m="25902000000" data-mn="Voyager 1">
+        <div class="stub"><span class="yr">2026</span><span class="dt">Nov 18</span></div>
+        <div class="body"><h2>Voyager 1 hits one light-day</h2><p class="tag">The farthest thing we’ve ever sent</p>
+          <p class="tx">After 49 years of travel, Voyager 1 became the first spacecraft a full light-day from Earth. A radio message sent to it now takes 24 hours to arrive.</p>
+          <div class="stat"><span>Distance from Earth</span><b>About 25.9 billion km</b></div></div>
+      </article>
+    </main>
+
+    <section class="next">
+      <h3>What’s next</h3>
+      <p>NASA has said Artemis III will fly in 2027 to test docking in Earth orbit, with a crewed Moon landing targeted for 2028. Those plans have shifted before and may again.</p>
+    </section>
+
+    <footer>
+      Distances are approximate and come from NASA, the Canadian Space Agency, and DLR. The meter counts only the missions shown here, so it skips some record-setting steps along the way, such as Gemini 11 in 1966. Information is current as of December 2026.
+    </footer>
+  </div>
+</div>
+
+<div class="gauge" aria-live="polite">
+  <div class="g">
+    <div class="gl"><b>Farthest person</b><span id="hv"></span></div>
+    <div class="track" id="ht"><div class="fill h" id="hf"></div></div>
+    <div class="sub" id="hs"></div>
+  </div>
+  <div class="g" style="margin-bottom:2px">
+    <div class="gl"><b>Farthest spacecraft here</b><span id="mv"></span></div>
+    <div class="track" id="mt"><div class="fill m" id="mf"></div></div>
+    <div class="sub" id="ms"></div>
+  </div>
+  <div class="scale" id="scale"></div>
+</div>
+
+<script>
+const LO = 2, HI = 10.5, MOON = 384400, SUN = 149600000;
+const pos = km => km > 0 ? Math.min(1, Math.max(0, (Math.log10(km) - LO) / (HI - LO))) : 0;
+const fmt = km => km >= 1e9 ? (km / 1e9).toFixed(1) + ' billion km' : Math.round(km).toLocaleString('en-US') + ' km';
+const moonText = km => {
+  const r = km / MOON;
+  if (r < 1) return (r * 100).toFixed(1) + '% of the way to the Moon';
+  if (r < 10) return r.toFixed(2) + ' Moon distances';
+  return Math.round(r).toLocaleString('en-US') + ' Moon distances';
+};
+
+// tick marks for the Moon and the Sun on both tracks, labels in the scale row
+[['ht'], ['mt']].forEach(([id]) => {
+  [MOON, SUN].forEach(km => {
+    const t = document.createElement('i');
+    t.className = 'tk';
+    t.style.left = (pos(km) * 100) + '%';
+    document.getElementById(id).appendChild(t);
+  });
+});
+const scale = document.getElementById('scale');
+[['Moon', MOON], ['Sun', SUN]].forEach(([name, km]) => {
+  const s = document.createElement('span');
+  s.textContent = name;
+  s.style.left = (pos(km) * 100) + '%';
+  scale.appendChild(s);
+});
+
+const passes = Array.from(document.querySelectorAll('.pass'));
+let last = -2;
+
+function show(h, m, mn) {
+  document.getElementById('hf').style.transform = 'scaleX(' + pos(h) + ')';
+  document.getElementById('mf').style.transform = 'scaleX(' + pos(m) + ')';
+  document.getElementById('hv').textContent = h ? fmt(h) : 'No one yet';
+  document.getElementById('hs').textContent = h ? moonText(h) : 'Still on the ground';
+  document.getElementById('mv').textContent = m ? mn + ': ' + fmt(m) : 'Nothing yet';
+  document.getElementById('ms').textContent = m ? moonText(m) : 'Still on the ground';
+}
+
+function update() {
+  const line = window.innerHeight * 0.6;
+  let idx = -1;
+  passes.forEach((p, i) => { if (p.getBoundingClientRect().top < line) idx = i; });
+  if (idx === last) return;
+  last = idx;
+  let h = 0, m = 0, mn = '';
+  for (let i = 0; i <= idx; i++) {
+    const ph = +passes[i].dataset.h || 0, pm = +passes[i].dataset.m || 0;
+    if (ph > h) h = ph;
+    if (pm > m) { m = pm; mn = passes[i].dataset.mn; }
+  }
+  show(h, m, mn);
+}
+
+let ticking = false;
+window.addEventListener('scroll', () => {
+  if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); }
+}, { passive: true });
+window.addEventListener('resize', update);
+show(0, 0, '');
+update();
+</script>
+</body>
+</html>
